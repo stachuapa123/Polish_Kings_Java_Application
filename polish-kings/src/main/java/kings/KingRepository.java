@@ -10,6 +10,6 @@ import java.util.UUID;
 @Repository
 public interface KingRepository extends JpaRepository<King, UUID> {
 
-    // Lab 4, task 2: kings by their dynasty
+
     List<King> findAllByDynasty(Dynasty dynasty);
 }

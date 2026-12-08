@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.Scanner;
 
-// Lab 4, task 5: command line interface
+// Lab 4, task 5
 @Component
 public class ApplicationCommand implements CommandLineRunner {
 
@@ -62,7 +62,6 @@ public class ApplicationCommand implements CommandLineRunner {
         }
     }
 
-    // prints the list in natural order with numbers and returns it in that order
     private <T extends Comparable<T>> List<T> printNumbered(List<T> list) {
         List<T> sorted = list.stream().sorted().toList();
         for (int i = 0; i < sorted.size(); i++) {

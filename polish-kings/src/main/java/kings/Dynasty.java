@@ -27,7 +27,7 @@ public class Dynasty implements Comparable<Dynasty>, Serializable {
     private String name;
     private int established;
 
-    // Lab 4, task 1: bidirectional relationship, kings loaded lazily
+
     @OneToMany(mappedBy = "dynasty", fetch = FetchType.LAZY, cascade = CascadeType.MERGE)
     private List<King> kings = new ArrayList<>();
 

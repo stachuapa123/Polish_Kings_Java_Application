@@ -4,7 +4,7 @@ import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-// Lab 4, task 4: fills the database through the services after startup
+// Lab 4, task 4 fills the database through the services after starting
 @Component
 public class InitializeData {
 

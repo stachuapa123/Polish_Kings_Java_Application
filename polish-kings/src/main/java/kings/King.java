@@ -19,7 +19,7 @@ public class King implements Comparable<King>, Serializable {
 
 
 
-    // Lab 4, task 1: UUID generated on the client side (in the constructor), not by JPA
+    // Lab 4, task 1
     @Id
     private UUID id;
     private String name;
@@ -27,12 +27,12 @@ public class King implements Comparable<King>, Serializable {
     private int deathYear;
     private int banknote;
 
-    // Lab 4, task 1: owning side of the bidirectional relationship
+
     @ManyToOne
     @JoinColumn(name = "dynasty")
     private Dynasty dynasty;
 
-    // Lab 4, task 1: required by JPA
+
     protected King() {
     }
 
