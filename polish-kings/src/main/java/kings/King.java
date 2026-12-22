@@ -71,6 +71,13 @@ public class King implements Comparable<King>, Serializable {
         this.dynasty = dynasty;
     }
 
+    // Lab 5, task 2: used by PUT (update)
+    void update(String name, int deathYear, int banknote) {
+        this.name = name;
+        this.deathYear = deathYear;
+        this.banknote = banknote;
+    }
+
 
 
     @Override

@@ -28,7 +28,8 @@ public class Dynasty implements Comparable<Dynasty>, Serializable {
     private int established;
 
 
-    @OneToMany(mappedBy = "dynasty", fetch = FetchType.LAZY, cascade = CascadeType.MERGE)
+    // Lab 5, task 2
+    @OneToMany(mappedBy = "dynasty", fetch = FetchType.LAZY, cascade = {CascadeType.MERGE, CascadeType.REMOVE})
     private List<King> kings = new ArrayList<>();
 
 
@@ -49,6 +50,16 @@ public class Dynasty implements Comparable<Dynasty>, Serializable {
     public void addKing(King king) {
         kings.add(king);
         king.setDynasty(this);
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+
+    void update(String name, int established) {
+        this.name = name;
+        this.established = established;
     }
 
     public String getName() {

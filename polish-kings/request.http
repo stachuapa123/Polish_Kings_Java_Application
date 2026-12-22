@@ -1,0 +1,101 @@
+
+@host = http://localhost:8080
+
+### Get all dynasties -> 200 OK, JSON array of {id, name}; saves the first id
+GET {{host}}/api/dynasties
+
+> {% client.global.set("dynastyId", response.body[1].id); %}
+
+### Get one dynasty -> 200 OK, JSON object {id, name, established}
+GET {{host}}/api/dynasties/{{dynastyId}}
+
+### Get a dynasty that does not exist -> 404 Not Found
+GET {{host}}/api/dynasties/00000000-0000-0000-0000-000000000000
+
+### Kings of a dynasty -> 200 OK, JSON array
+GET {{host}}/api/dynasties/{{dynastyId}}/kings
+
+### Create a dynasty -> 201 Created, the "Location" response header holds its address; saves the new id
+# Content-Type tells the server that the body is JSON
+POST {{host}}/api/dynasties
+Content-Type: application/json
+
+{
+  "name": "Vasa Dynasty",
+  "established": 1587
+}
+
+> {% client.global.set("newDynastyId", response.headers.valueOf("Location").split("/").pop()); %}
+
+### Kings of the new, empty dynasty --> 200 OK with []
+GET {{host}}/api/dynasties/{{newDynastyId}}/kings
+
+### Kings of a dynasty that does not exist ++> 404 Not Found
+GET {{host}}/api/dynasties/00000000-0000-0000-0000-000000000000/kings
+
+### Update the dynasty -> 204 No Content
+PUT {{host}}/api/dynasties/{{newDynastyId}}
+Content-Type: application/json
+
+{
+  "name": "Vasa Dynasty (Polish line)",
+  "established": 1587
+}
+
+### Add a king to the new dynasty (the dynasty comes from the URL) => 201 Created; saves the new id
+POST {{host}}/api/dynasties/{{newDynastyId}}/kings
+Content-Type: application/json
+
+{
+  "name": "Zygmunt III Waza",
+  "deathYear": 1632,
+  "banknote": 0
+}
+
+> {% client.global.set("kingId", response.headers.valueOf("Location").split("/").pop()); %}
+
+### Add a king to a dynasty that does not exist -> 404 Not Found
+POST {{host}}/api/dynasties/00000000-0000-0000-0000-000000000000/kings
+Content-Type: application/json
+
+{
+  "name": "Nobody",
+  "deathYear": 1067,
+  "banknote": 1
+}
+
+### Get all kings -> 200 OK, JSON array of {id, name}
+GET {{host}}/api/kings
+
+### Get one king -> 200 OK, KingDTO as JSON {id, name, deathYear, banknote, dynastyName}
+GET {{host}}/api/kings/{{kingId}}
+
+### Update the king -> 204 No Content
+PUT {{host}}/api/kings/{{kingId}}
+Content-Type: application/json
+
+{
+  "name": "Zygmunt III Waza",
+  "deathYear": 1632,
+  "banknote": 20
+}
+
+### Get a king that does not exist -> 404 Not Found
+GET {{host}}/api/kings/00000000-0000-0000-0000-000000000000
+
+### Delete the dynasty -> 204 No Content, its kings are deleted too
+DELETE {{host}}/api/dynasties/{{newDynastyId}}
+
+### The king of the deleted dynasty is gone -> 404 Not Found
+GET {{host}}/api/kings/{{kingId}}
+
+### Delete a king of the starting data -> 204 No Content (saves a king id of the first dynasty first)
+GET {{host}}/api/dynasties/{{dynastyId}}/kings
+
+> {% client.global.set("oldKingId", response.body[0].id); %}
+
+###
+DELETE {{host}}/api/kings/{{oldKingId}}
+
+### Delete it again -> 404 Not Found
+DELETE {{host}}/api/kings/{{oldKingId}}

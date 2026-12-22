@@ -51,9 +51,7 @@ public class ApplicationCommand implements CommandLineRunner {
                         System.out.print("king number: ");
                         kingService.delete(kings.get(Integer.parseInt(scanner.nextLine()) - 1).getId());
                     }
-                    case "exit" -> {
-                        return;
-                    }
+                    case "exit" -> System.exit(0);
                     default -> System.out.println("Unknown command: " + line);
                 }
             } catch (NumberFormatException | IndexOutOfBoundsException ex) {

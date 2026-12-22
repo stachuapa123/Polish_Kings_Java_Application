@@ -1,15 +1,19 @@
 package kings;
 
 import java.util.Objects;
+import java.util.UUID;
 
+// Lab 3 DTO, also used in Lab 5, task 1 as the "read" DTO of one king
 public class KingDTO implements Comparable<KingDTO> {
 
+    private final UUID id;
     private final String name;
     private final int deathYear;
     private final int banknote;
     private final String dynastyName;
 
     private KingDTO(Builder builder) {
+        this.id = builder.id;
         this.name = builder.name;
         this.deathYear = builder.deathYear;
         this.banknote = builder.banknote;
@@ -22,11 +26,17 @@ public class KingDTO implements Comparable<KingDTO> {
 
     public static KingDTO from(King king) {
         return builder()
+                .id(king.getId())
                 .name(king.getName())
                 .deathYear(king.getDeath_year())
                 .banknote(king.getPower())
                 .dynastyName(king.getDynasty().getName())
                 .build();
+    }
+
+    // Lab 5: getters decide the JSON field names (getId -> "id", getBanknote -> "banknote", ...)
+    public UUID getId() {
+        return id;
     }
 
     public String getName() {
@@ -37,11 +47,11 @@ public class KingDTO implements Comparable<KingDTO> {
         return deathYear;
     }
 
-    public int getPower() {
+    public int getBanknote() {
         return banknote;
     }
 
-    public String getDynastyNameName() {
+    public String getDynastyName() {
         return dynastyName;
     }
 
@@ -74,15 +84,21 @@ public class KingDTO implements Comparable<KingDTO> {
 
     @Override
     public String toString() {
-        return "MageDTO{name='" + name + "', died in " + deathYear + ", banknote: " + banknote
+        return "KingDTO{name='" + name + "', died in " + deathYear + ", banknote: " + banknote
                 + ", ruled in '" + dynastyName + "'}";
     }
 
     public static class Builder {
+        private UUID id;
         private String name;
         private int deathYear;
         private int banknote;
         private String dynastyName;
+
+        public Builder id(UUID id) {
+            this.id = id;
+            return this;
+        }
 
         public Builder name(String name) {
             this.name = name;

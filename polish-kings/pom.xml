@@ -25,6 +25,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
+        <!-- Lab 5: Spring MVC + embedded Tomcat web server (HTTP on port 8080) + JSON conversion -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
         <!--in-memory H2 database -->
         <dependency>
             <groupId>com.h2database</groupId>
